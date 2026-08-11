@@ -93,7 +93,7 @@ def _record(
 class TestExploreBannerQueryService:
     def test_returns_empty_without_querying_when_disabled(self) -> None:
         banners = MagicMock()
-        service = ExploreBannerQueryService(banners=banners, is_enabled=lambda: False)
+        service = ExploreBannerQueryService(banners=banners, enabled=False)
 
         assert service.list_for_language("fr-FR") == ()
         banners.list_enabled.assert_not_called()
@@ -102,7 +102,7 @@ class TestExploreBannerQueryService:
         record = _record()
         banners = MagicMock()
         banners.list_enabled.return_value = (record,)
-        service = ExploreBannerQueryService(banners=banners, is_enabled=lambda: True)
+        service = ExploreBannerQueryService(banners=banners, enabled=True)
 
         assert service.list_for_language("fr-FR") == (record,)
         banners.list_enabled.assert_called_once_with("fr-FR")
@@ -111,7 +111,7 @@ class TestExploreBannerQueryService:
         record = _record(title="fallback")
         banners = MagicMock()
         banners.list_enabled.side_effect = [(), (record,)]
-        service = ExploreBannerQueryService(banners=banners, is_enabled=lambda: True)
+        service = ExploreBannerQueryService(banners=banners, enabled=True)
 
         assert service.list_for_language("es-ES") == (record,)
         assert banners.list_enabled.call_args_list == [
@@ -122,7 +122,7 @@ class TestExploreBannerQueryService:
     def test_does_not_repeat_default_language_query(self) -> None:
         banners = MagicMock()
         banners.list_enabled.return_value = ()
-        service = ExploreBannerQueryService(banners=banners, is_enabled=lambda: True)
+        service = ExploreBannerQueryService(banners=banners, enabled=True)
 
         assert service.list_for_language("en-US") == ()
         banners.list_enabled.assert_called_once_with("en-US")
