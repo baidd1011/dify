@@ -1,8 +1,8 @@
 """add chunk metadata overrides
 
 Revision ID: 6f0c2a91b7d3
-Revises: e4708db55c1d
-Create Date: 2026-08-11 12:00:00.000000
+Revises: 925e75620b69
+Create Date: 2026-08-22 12:00:00.000000
 
 """
 
@@ -12,7 +12,7 @@ from alembic import op
 import models
 
 revision = "6f0c2a91b7d3"
-down_revision = "e4708db55c1d"
+down_revision = "925e75620b69"
 branch_labels = None
 depends_on = None
 
